@@ -8,7 +8,7 @@ import pandas as pd
 import machine_model as model
 
 from multiprocessing import Pool
-from src.executor import Executor
+from py2femm import executor
 
 import calculate_max_torque_angle
 import run_nsga2
@@ -19,7 +19,7 @@ def execute_model(args):
     Executes the previously generated .lua file and read the calculated torque values from the generated .csv file.
     """
     variables, rounding, delete_after = args
-    femm = Executor()
+    femm = executor.Executor()
 
     # Execute the .lua file.
     femm.run(variables.output_file + '.lua')
